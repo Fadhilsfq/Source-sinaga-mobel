@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MenuPresensiWajahActivity">
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/white">
+    </View>
+
+    <!-- header -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/layoutbkd_topbar"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_alignParentTop="true"
+        android:layout_marginTop="-15dp"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="9dp"
+        app:cardBackgroundColor="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:layout_marginTop="5dp"
+            android:gravity="center"
+            android:background="@drawable/gradient_topbar">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="presensi wajah"
+                android:textSize="16sp"
+                android:layout_marginTop="5dp"
+                android:textAllCaps="true"
+                android:textStyle="bold"
+                android:textColor="@color/white"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/tombolleft"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@drawable/vectorleft"
+            android:layout_marginTop="5dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="30dp">
+        </ImageView>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Container utama untuk kamera dan kontrol -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutbkd_topbar"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Instruksi untuk pengguna -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Posisikan wajah Anda di dalam frame"
+            android:textSize="16sp"
+            android:textColor="@android:color/black"
+            android:textAlignment="center"
+            android:layout_marginBottom="20dp"
+            android:fontFamily="sans-serif"/>
+
+        <!-- Frame untuk kamera dengan overlay -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="20dp"
+            app:cardCornerRadius="15dp"
+            app:cardElevation="8dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- TextureView untuk menampilkan preview kamera -->
+                <TextureView
+                    android:id="@+id/textureView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- SurfaceView sebagai alternatif (gunakan salah satu) -->
+                <SurfaceView
+                    android:id="@+id/surfaceView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <!-- Overlay untuk panduan posisi wajah -->
+                <ImageView
+                    android:id="@+id/faceOverlay"
+                    android:layout_width="200dp"
+                    android:layout_height="280dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/face_overlay"
+                    android:alpha="0.7"
+                    android:scaleType="centerInside"/>
+
+                <!-- Status indicator -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:background="#80000000"
+                    android:orientation="horizontal"
+                    android:padding="10dp">
+
+                    <TextView
+                        android:id="@+id/statusText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Siap untuk mengambil foto"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"/>
+
+                    <ImageView
+                        android:id="@+id/statusIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/ic_check_circle"
+                        android:layout_gravity="center_vertical"/>
+                </LinearLayout>
+
+            </FrameLayout>
+        </androidx.cardview.widget.CardView>
+
+        <!-- Kontrol kamera -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="10dp">
+
+            <!-- Tombol switch kamera -->
+            <ImageButton
+                android:id="@+id/switchCameraButton"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="30dp"
+                android:background="@drawable/circle_button_background_presensi"
+                android:src="@drawable/ic_switch_camera"
+                android:contentDescription="Ganti Kamera"/>
+
+            <!-- Tombol capture -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                app:cardCornerRadius="35dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#FF4081">
+
+                <ImageButton
+                    android:id="@+id/captureButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@android:color/transparent"
+                    android:src="@drawable/ic_camera_capture"
+                    android:contentDescription="Ambil Foto"/>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Tombol flash -->
+            <ImageButton
+                android:id="@+id/flashButton"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="30dp"
+                android:background="@drawable/circle_button_background_presensi"
+                android:src="@drawable/ic_flash_off"
+                android:contentDescription="Flash"/>
+
+        </LinearLayout>
+
+        <!-- Progress bar untuk loading -->
+        <ProgressBar
+            android:id="@+id/progressBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <!-- Pesan status -->
+        <TextView
+            android:id="@+id/messageText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text=""
+            android:textAlignment="center"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</RelativeLayout>

@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Camera permissions -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="true" />
+    <uses-feature android:name="android.hardware.camera.front" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- Storage permissions for saving photos -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <!-- For accessing media files on Android 10+ -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/logo"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BismillahProjekBKD"
+        tools:targetApi="31">
+        <activity
+            android:name=".MenuPresensiWajahActivity"
+            android:exported="false" />
+        <activity
+            android:name=".FaqActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CutiOnlineKosonganActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EfileKosonganActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PkspKosongActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SidetikKeduaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SidetikMainActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TugasBelajarKeduaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TugasBelajarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".JadwalCatActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfilKepegawaianJatengActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CutiOnlineActivity"
+            android:exported="false" />
+        <activity
+            android:name=".EfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PkspActivity"
+            android:exported="false" />
+        <activity
+            android:name=".GajiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PresensiActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BangkomActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BahasaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PersonalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RealTimeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SettingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".RiwayatRekapPersonalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MedsosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HomePageActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CekEmailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PasswordSuccessActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LupaPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        <activity
+            android:name=".NewPasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".BaseActivity"
+            android:exported="false" />
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+    </application>
+
+</manifest>

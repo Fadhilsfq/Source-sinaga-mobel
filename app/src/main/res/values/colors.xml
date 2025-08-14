@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="soft_black">#222222</color>
+    <color name="dark_black">#0D0202</color>
+    <color name="yellow">#F6A700</color>
+    <color name="abumuda">#bcbcbc</color>
+    <color name="birumuda">#00BCD4</color>
+    <color name="birudongker">#0D1C4A</color>
+    <color name="abundokasin">#B3D6DE</color>
+    <color name="ungumuda">#A5BBFF</color>
+    <color name="lightblack">#353030</color>
+    <color name="birupksp">#7592FE</color>
+
+</resources>
